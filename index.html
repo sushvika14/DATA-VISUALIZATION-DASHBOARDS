@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <strong>SalesPro</strong>
+        <small>Analytics</small>
+      </div>
+    </div>
+
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="active" href="#"><span>Dashboard</span></a>
+      <a href="#"><span>Sales</span></a>
+      <a href="#"><span>Customers</span></a>
+      <a href="#"><span>Products</span></a>
+      <a href="#"><span>Reports</span></a>
+      <a href="#"><span>Settings</span></a>
+    </nav>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Executive overview</p>
+        <h1>Sales Dashboard</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="search" for="searchInput">
+          <span aria-hidden="true">Search</span>
+          <input id="searchInput" type="search" placeholder="Search reports">
+        </label>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+          <span class="toggle-icon" aria-hidden="true">Mode</span>
+          <span class="toggle-text">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Sales summary">
+      <article class="metric-card">
+        <span class="metric-label">Total Sales</span>
+        <strong>$842K</strong>
+        <span class="metric-change positive">+18.4% vs last month</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Revenue</span>
+        <strong>$1.24M</strong>
+        <span class="metric-change positive">+12.7% yearly</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Profit</span>
+        <strong>$312K</strong>
+        <span class="metric-change positive">+9.6% margin lift</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Customers</span>
+        <strong>24,860</strong>
+        <span class="metric-change neutral">3,420 new leads</span>
+      </article>
+    </section>
+
+    <section class="chart-grid" aria-label="Sales charts">
+      <article class="chart-card chart-card-wide">
+        <div class="chart-header">
+          <div>
+            <h2>Monthly Sales</h2>
+            <p>Sales performance across the current year</p>
+          </div>
+          <span class="badge">2026</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="monthlySalesChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2>Product Categories</h2>
+            <p>Share by category</p>
+          </div>
+        </div>
+        <div class="chart-wrap compact">
+          <canvas id="productCategoriesChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card chart-card-wide">
+        <div class="chart-header">
+          <div>
+            <h2>Yearly Revenue</h2>
+            <p>Revenue trend over five years</p>
+          </div>
+          <span class="badge">Growth</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="yearlyRevenueChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2>Customer Regions</h2>
+            <p>Regional customer mix</p>
+          </div>
+        </div>
+        <div class="chart-wrap compact">
+          <canvas id="customerRegionsChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card chart-card-full">
+        <div class="chart-header">
+          <div>
+            <h2>Profit Growth</h2>
+            <p>Quarterly profit acceleration</p>
+          </div>
+          <span class="badge">Area</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="profitGrowthChart"></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
